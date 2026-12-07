@@ -51,11 +51,22 @@ class SubmissionFlight(planned_eight.PlannedFlight):
         return self.nav
 
 
-def run(spec, max_seconds=MAX_MISSION, command_loss=False):
+def run_with_plan(spec, plan, model, threshold, explore=False, max_seconds=MAX_MISSION,
+                  *, command_loss=False, comparison=None):
     torch.set_num_threads(1)
     with map_registry(spec['region']):
-        plan = planned_eight.plan_for(spec['region'], spec['direction'])
-        flight = SubmissionFlight(*load_model(), plan=plan)
+        if explore:
+            entry = planned_eight.registry()[spec['region']]
+            if (entry['study_role'], entry['joint_split']) != ('train', 'train'):
+                raise ValueError('Learning traces may only use the original training geography')
+        if plan is None:
+            plan = planned_eight.plan_for(spec['region'], spec['direction'])
+        elif (plan['region'], plan['direction']) != (spec['region'], spec['direction']):
+            raise ValueError('The placement belongs to another survey direction')
+        if model is None:
+            model, threshold = load_model()
+        flight = SubmissionFlight(model, threshold, plan=plan, explore=explore)
+        flight.comparison = comparison
         row, frames = flight.run(spec, max_seconds, command_loss)
     nav = flight.nav
     altitudes = np.asarray(nav.samples[:len(frames['network'])], dtype=np.float32)
@@ -71,6 +82,10 @@ def run(spec, max_seconds=MAX_MISSION, command_loss=False):
                end_altitudes_m=nav.heights.tolist(), max_vertical_speed_mps=nav.max_speed,
                max_vertical_accel_mps2=nav.max_acceleration)
     return row, frames
+
+
+def run(spec, max_seconds=MAX_MISSION, command_loss=False):
+    return run_with_plan(spec, None, None, None, max_seconds=max_seconds, command_loss=command_loss)
 
 
 def cli_result(spec, steps, command_loss):

@@ -7,3 +7,6 @@
 *.pt
 *.npz
 .env
+/output/
+/results/
+/tmp/
