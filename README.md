@@ -4,13 +4,14 @@
 
 ## 실행
 
-실행에는 지도, 고정 30회차 가중치와 Python 라이브러리가 필요합니다. 배포 파일은 [GitHub Releases](https://github.com/MinchanKim1215/capstone-final-v1/releases)에서 확인할 수 있습니다.
+실행용 묶음에는 최종 코드와 고정 30회차 가중치, 시뮬레이션 지도 845개, 재실행용 조건 893개가 들어 있습니다. [실행용 ZIP 다운로드](https://github.com/MinchanKim1215/capstone-final-v1/releases/download/final-v1-submission-20261208/Capstone_Final_V1_Submission_20261208.zip) · [릴리스 안내](https://github.com/MinchanKim1215/capstone-final-v1/releases/tag/final-v1-submission-20261208)
 
 최신 실행용 묶음을 풀고 Windows 64비트 Python 3.12로 `01_setup.cmd`를 한 번 실행합니다. `02_evaluate.cmd`에서 지도를 선택하거나 아래 명령으로 설치를 확인합니다.
 
 ```powershell
 .\02_evaluate.cmd --verify
 .\02_evaluate.cmd --seconds 24
+.\02_evaluate.cmd --list-maps 광주
 ```
 
 ## 최종 코드
