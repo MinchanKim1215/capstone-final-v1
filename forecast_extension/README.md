@@ -62,4 +62,4 @@ predictor = load_candidate(
 .\drone_forecast_joint_training\.venv\Scripts\python.exe -B -m unittest forecast_extension.test_belief forecast_extension.test_metrics -q
 ```
 
-상세 실행 기록은 `WORKLOG.md`다. 캐시·모델 태그는 불변으로 취급한다. 확인 후 같은 확인 결과에 맞춰 모델을 재선택하지 않는다. `runtime.py`와 그에 대응하는 연구 후보의 해시가 일치해야 로드된다.
+캐시·모델 태그는 불변으로 취급한다. 확인 후 같은 확인 결과에 맞춰 모델을 재선택하지 않는다. `runtime.py`와 그에 대응하는 연구 후보의 해시가 일치해야 로드된다.

@@ -37,7 +37,6 @@ def refresh(status):
         '- `forecast_causal/artifacts/protocol.json`: 사용자 요청과 보호 조건.',
         '- `forecast_causal/artifacts/status.json`: 현재 단계·갱신 시각.',
         '- `forecast_causal/artifacts/milestones.json`: 완료 근거와 다음 행동.',
-        '- `forecast_causal/WORKLOG.md`: 기술 인계 기록.',
         '- `forecast_peer/RESULTS_20261103.md`: 이전12모델의 비교 결과. 새 개선 결과와 구분.','']
     target=WORKSPACE/'PROJECT_FOLLOWUP.md';tmp=target.with_suffix('.working.md');tmp.write_text('\n'.join(lines),encoding='utf-8');tmp.replace(target)
 

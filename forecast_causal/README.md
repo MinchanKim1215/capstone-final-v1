@@ -2,7 +2,7 @@
 
 사용자 요청의 네 단계: 장애 원인 분해 → 실제 관측 보강 → 물리·LightGBM·GRU 대조 → 같은 기준의 새 비행 검증.
 
-진행 기록: 프로젝트 최상위 `PROJECT_FOLLOWUP.md`, `artifacts/status.json`, `artifacts/milestones.json`, `WORKLOG.md`.
+진행 기록: `artifacts/status.json`, `artifacts/milestones.json`.
 
 ## 코드와 데이터
 
