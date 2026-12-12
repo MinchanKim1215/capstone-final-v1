@@ -30,7 +30,7 @@
 
 현재 간헐 간섭의 시작·종료는 동일 비교를 위한 8대 기준 임무 시간에서 정한다. 시작은 그 시간의 15~45%, 종료는 65~90% 범위이다. 설정 파일의 초기 기본값인 ‘0dBm·30~70%’를 그대로 사용한다고 해석하면 안 된다. 실행 시 `World`가 위 조건으로 덮어쓴다.
 
-근거: [실행 환경](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/adaptive_joint/world.py:58>), [전파 기본 설정](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/drone_forecast_joint_training/swarm_sim/config.py:44>), [회절 구현](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/drone_forecast_joint_training/swarm_sim/radio.py:3>), [통신망 구현](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/drone_forecast_joint_training/cooperative/packets.py:154>), [대형 정의](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/adaptive_joint/contracts.py:34>).
+근거: [실행 환경](<../../adaptive_joint/world.py:58>), [전파 기본 설정](<../../drone_forecast_joint_training/swarm_sim/config.py:44>), [회절 구현](<../../drone_forecast_joint_training/swarm_sim/radio.py:3>), [통신망 구현](<../../drone_forecast_joint_training/cooperative/packets.py:154>), [대형 정의](<../../adaptive_joint/contracts.py:34>).
 
 ## 3. 예측기가 현재 보는 정보
 
@@ -48,7 +48,7 @@
 
 간섭원의 실제 위치·출력·미래 작동 시각은 운영 예측기에 제공하지 않는다. 향후 개선에서도 이 원칙을 유지해야 한다.
 
-근거: [관측 구성](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/adaptive_joint/telemetry.py:56>), [예측 주기와 입력 보관](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/adaptive_joint/observation.py:41>), [미래 기하 특징](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/drone_forecast_joint_training/cooperative/fast_features.py:8>), [기존 Transformer](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/drone_forecast_joint_training/solo/model.py:18>).
+근거: [관측 구성](<../../adaptive_joint/telemetry.py:56>), [예측 주기와 입력 보관](<../../adaptive_joint/observation.py:41>), [미래 기하 특징](<../../drone_forecast_joint_training/cooperative/fast_features.py:8>), [기존 Transformer](<../../drone_forecast_joint_training/solo/model.py:18>).
 
 ## 4. 저장 기록에서 확인한 문제
 
@@ -91,7 +91,7 @@ v6 144번 체크포인트의 개발용 검증 비행 8개를 사용했다. 최�
 
 현재 섀도잉은 무작위 변동을 포함한다. 현재 값을 정확히 알아도 이 모형에서 3초 뒤 새로 생기는 변동의 조건부 표준편차는 약 1.32dB이다. 관측 추가만으로 모든 단절을 확정적으로 예측할 수 있다는 가정은 성립하지 않는다. 이는 모형 계산값이며 실제 예측 오차의 측정값은 아니다.
 
-근거: [원인·기하 진단 원자료](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/training_ops/reports/environment_cause_audit_20261031.json>), [관측 가능성 진단](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/training_ops/reports/environment_observability_20261031.json>), [별도 진단 코드](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/training_ops/audit_environment_prediction_20261031.py>).
+근거: [원인·기하 진단 원자료](<../../training_ops/reports/environment_cause_audit_20261031.json>), [관측 가능성 진단](<../../training_ops/reports/environment_observability_20261031.json>), [별도 진단 코드](<../../training_ops/audit_environment_prediction_20261031.py>).
 
 ### 4.4 학습목표와 조기 경보 평가의 범위 차이
 
@@ -114,7 +114,7 @@ v6 144번 체크포인트의 개발용 검증 비행 8개를 사용했다. 최�
 
 개선 시에는 다음 사건의 시간 예측을 유지하면서 반복 사건·회복 상태를 다루는 별도 목표를 검토한다. 또는 운영상 하나로 취급할 단절 에피소드를 사전에 정의한다. 점수를 높이기 위한 사후 사건 병합은 사용하지 않는다. 기존 엄격 지표도 함께 보존한다.
 
-근거: [정답 생성](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/adaptive_joint/targets.py:6>), [사건·경보 평가](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/adaptive_joint/metrics.py:17>), [144번 검증 결과](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/adaptive_joint/artifacts/runs/adaptive_v6_20261030/validation/u0000144/summary.json>), [정답 범위 진단](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/training_ops/reports/environment_target_alignment_20261031.json>).
+근거: [정답 생성](<../../adaptive_joint/targets.py:6>), [사건·경보 평가](<../../adaptive_joint/metrics.py:17>), [144번 검증 결과](<../../adaptive_joint/artifacts/runs/adaptive_v6_20261030/validation/u0000144/summary.json>), [정답 범위 진단](<../../training_ops/reports/environment_target_alignment_20261031.json>).
 
 ## 5. 추가할 요소와 우선순위
 
@@ -157,7 +157,7 @@ v6 144번 체크포인트의 개발용 검증 비행 8개를 사용했다. 최�
 
 ## 6. 현재 우선순위가 낮거나 목표를 분리할 항목
 
-**강우의 직접 전파 감쇠:** 현재 2.4GHz, 구역 대각선 약 566m에서 강우량 50mm/h를 가정하면 ITU-R P.838-3 식의 직접 감쇠 계산값은 약 0.004~0.005dB이다. 이 조건에서는 차폐·자세·간섭보다 우선순위가 낮다. 젖은 수목, 장비 유입수, 바람 영향은 이 계산에 포함하지 않았다. [ITU-R P.838-3 공식 권고](https://www.itu.int/rec/R-REC-P.838-3-200503-I/en), [계산 기록](<C:/Users/mckim/OneDrive/문서/ChatGPT/캡스톤디자인 II/training_ops/reports/environment_rain_example_20261031.json>).
+**강우의 직접 전파 감쇠:** 현재 2.4GHz, 구역 대각선 약 566m에서 강우량 50mm/h를 가정하면 ITU-R P.838-3 식의 직접 감쇠 계산값은 약 0.004~0.005dB이다. 이 조건에서는 차폐·자세·간섭보다 우선순위가 낮다. 젖은 수목, 장비 유입수, 바람 영향은 이 계산에 포함하지 않았다. [ITU-R P.838-3 공식 권고](https://www.itu.int/rec/R-REC-P.838-3-200503-I/en), [계산 기록](<../../training_ops/reports/environment_rain_example_20261031.json>).
 
 **배터리:** 임무 지속시간과 중도 복귀에는 중요하다. 다만 현재의 물리 링크 단절 정답을 개선하려면 송신 출력·추종 성능 등에 미치는 경로를 명시해야 한다.
 

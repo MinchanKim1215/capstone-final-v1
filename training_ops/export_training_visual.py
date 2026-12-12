@@ -12,7 +12,7 @@ import time
 OPS = Path(__file__).resolve().parent
 PROJECT = OPS.parent / "drone_forecast_joint_training"
 RESULTS = PROJECT / "results/transformer"
-OUTPUT = Path(r"C:\Users\mckim\.codex\visualizations\2026\10\28\01a183d6-b526-7313-baff-735240a78985\capstone-training-history.html")
+OUTPUT = Path(__file__).resolve().parent / "reports" / "capstone-training-history.html"
 
 
 def read(path):

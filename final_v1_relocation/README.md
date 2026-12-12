@@ -57,7 +57,7 @@
 
 `final_v1/artifacts/protocol.json`이 없으면 Final V1과 같은 규칙으로 확인 비행 42개와 명령 손실 14개 조건을 다시 만들고, 재생 HTML에 저장된 56개 조건과 같은지 확인한다. `expanded_plan.json`의 일부 지도 경로는 지도를 만든 PC의 절대 경로로 저장돼 있어 원본 코드로는 그 PC에서만 열린다. 이 패키지는 같은 지도를 작업 폴더에서 이름으로 찾아 쓴다(지도 해시 검사는 그대로, `paths.py`). `freeze.json`의 모델 경로가 다른 PC의 절대 경로이면 같은 이름의 파일을 `forecast_learning/artifacts/models/`에서 찾는다(해시 검사는 그대로). 지도 캐시는 첫 실행 때 자동으로 만들어진다.
 
-자료가 다른 컴퓨터에 있으면 `collect_for_claude.py` 하나를 그 프로젝트 폴더에 복사해 `python collect_for_claude.py`로 실행한다. 위 파일만 골라 버전(해시)을 확인하고, 19MB 조각으로 나눠 `claude_upload/`에 압축한다.
+자료가 다른 컴퓨터에 있으면 `collect_project_files.py` 하나를 그 프로젝트 폴더에 복사해 `python collect_project_files.py`로 실행한다. 위 파일만 골라 버전(해시)을 확인하고, 19MB 조각으로 나눠 `upload_bundle/`에 압축한다.
 
 ```powershell
 # 근거 확인 (시뮬레이터 불필요, 1분 이내)

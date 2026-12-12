@@ -79,7 +79,7 @@ def verify():
                     or links.shape!=(8,8) or not np.isin(links,[0,1]).all() or not np.array_equal(links,links.T)):
                     raise ValueError('Invalid replay frame geometry/risk/links')
             counts.append(dict(region=summary['region'],controller=summary['controller'],frames=len(frames),duration_s=summary['duration_s']))
-    node=os.environ.get('CODEX_PRIMARY_RUNTIME_NODE') or shutil.which('node')
+    node=os.environ.get('NODE_BINARY') or shutil.which('node')
     if not node:raise RuntimeError('Node is required for JavaScript syntax verification')
     checked=0
     for script in rdoc.scripts:

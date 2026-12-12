@@ -74,7 +74,7 @@
 
 수평 재배치는 0.5초마다 판단합니다. 수색기는 통신을 확인한 뒤 차폐 구간을 통과하며, 직선 수색 구간에서는 중간 지점을 연속으로 지나갑니다.
 
-[실행 구조와 제어 설정](final_v1/halfsec_main/README.md) · [이전 보고자료를 포함한 공유판](https://github.com/MinchanKim1215/AI-Based-Communication-Outage-Prediction-and-Repositioning-for-UAVs/tree/e7f4517a83949f2a955df3dcaa041e939328364c)
+[실행 구조와 제어 설정](final_v1/halfsec_main/README.md)
 
 ## 팀과 역할
 

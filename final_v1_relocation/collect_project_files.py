@@ -3,12 +3,12 @@
 이 파일 하나를 지도·모델이 들어 있는 프로젝트 폴더(adaptive_joint_expanded, forecast_learning 폴더가
 있는 곳)에 복사한 뒤 실행하세요. Python 표준 라이브러리만 씁니다.
 
-  python collect_for_claude.py               # 19MB 조각으로 나눔
-  python collect_for_claude.py --part-mb 50  # 조각 크기 변경
-  python collect_for_claude.py --root D:\\capstone  # 폴더 직접 지정
-  python collect_for_claude.py --maps D:\\지도폴더  # 지도를 따로 보관한 폴더도 찾기 (여러 번 지정 가능)
+  python collect_project_files.py               # 19MB 조각으로 나눔
+  python collect_project_files.py --part-mb 50  # 조각 크기 변경
+  python collect_project_files.py --root D:\\capstone  # 폴더 직접 지정
+  python collect_project_files.py --maps D:\\지도폴더  # 지도를 따로 보관한 폴더도 찾기 (여러 번 지정 가능)
 
-결과는 같은 폴더의 claude_upload\\ 안에 생깁니다. 그 안의 파일을 모두 올리면 됩니다.
+결과는 같은 폴더의 upload_bundle\\ 안에 생깁니다. 그 안의 파일을 모두 올리면 됩니다.
 조각 파일은 따로 열 수 없습니다. 그대로 올려 주세요.
 """
 import argparse
@@ -47,7 +47,7 @@ def read(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-SKIP = {".git", ".venv", "__pycache__", "artifacts", "node_modules", "claude_upload"}
+SKIP = {".git", ".venv", "__pycache__", "artifacts", "node_modules", "upload_bundle"}
 
 
 def map_index(roots, depth=8):
@@ -169,15 +169,15 @@ class Collector:
 
 def write(collector, out, part_bytes):
     out.mkdir(exist_ok=True)
-    for old in out.glob("claude_data*"):
+    for old in out.glob("project_data*"):
         old.unlink()
-    archive = out/"claude_data.zip"
+    archive = out/"project_data.zip"
     manifest = {relative: dict(bytes=path.stat().st_size, sha256=sha(path))
                 for relative, path in sorted(collector.files.items())}
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for relative, path in sorted(collector.files.items()):
             zf.write(path, relative)
-        zf.writestr("claude_manifest.json", json.dumps(dict(files=manifest, warnings=collector.warnings),
+        zf.writestr("manifest.json", json.dumps(dict(files=manifest, warnings=collector.warnings),
                                                        ensure_ascii=False, indent=2))
     size = archive.stat().st_size
     if size <= part_bytes:
@@ -186,7 +186,7 @@ def write(collector, out, part_bytes):
     parts = []
     with open(archive, "rb") as stream:
         for index in range(1, count+1):
-            part = out/f"claude_data_part{index}of{count}.zip"
+            part = out/f"project_data_part{index}of{count}.zip"
             part.write_bytes(stream.read(part_bytes))
             parts.append(part)
     archive.unlink()
@@ -219,7 +219,7 @@ def main():
     for line in collector.warnings:
         print("주의:", line)
     if collector.missing:
-        print("\n필수 파일이 빠졌습니다. 아래 결과를 그대로 Claude에게 보여 주세요.")
+        print("\n필수 파일이 빠졌습니다. 아래 결과를 확인해 주세요.")
         for line in collector.missing:
             print("  -", line)
     if args.check:
@@ -228,8 +228,8 @@ def main():
         answer = input("빠진 파일이 있어도 찾은 것만 압축할까요? [y/N] ").strip().lower()
         if answer != "y":
             return
-    parts = write(collector, root/"claude_upload", int(args.part_mb*2**20))
-    print(f"\n완료: {root/'claude_upload'} 안의 파일 {len(parts)}개를 모두 올려 주세요.")
+    parts = write(collector, root/"upload_bundle", int(args.part_mb*2**20))
+    print(f"\n완료: {root/'upload_bundle'} 안의 파일 {len(parts)}개를 모두 올려 주세요.")
     for part in parts:
         print(f"  {part.name}  {part.stat().st_size/2**20:.1f}MB")
 

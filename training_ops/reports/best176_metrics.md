@@ -146,7 +146,7 @@ AP는 위험 순위를 얼마나 잘 매기는지를 나타내며 정확도나 �
 
 **원본 근거**
 
-- 평가 JSON: C:\Users\mckim\OneDrive\문서\ChatGPT\캡스톤디자인 II\drone_forecast_joint_training\results\transformer\evaluation\validation\c1a9debd37963fcd\summary.json
-- 기준선 JSON: C:\Users\mckim\OneDrive\문서\ChatGPT\캡스톤디자인 II\drone_forecast_joint_training\results\transformer\evaluation\validation\30c8224c85fc74c0\summary.json
+- 평가 JSON: drone_forecast_joint_training\results\transformer\evaluation\validation\c1a9debd37963fcd\summary.json
+- 기준선 JSON: drone_forecast_joint_training\results\transformer\evaluation\validation\30c8224c85fc74c0\summary.json
 - checkpoint SHA256: c1a9debd37963fcd47aeb0e04c3602c6b60008a2adedc1185b8c66dcaea20478
 - checkpoint 바이트 SHA 대조 통과. 결과 재계산은 저장된 JSON에 대한 집계만 수행했다.

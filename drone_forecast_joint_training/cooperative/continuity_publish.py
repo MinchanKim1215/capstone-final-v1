@@ -119,9 +119,9 @@ def data_index():
 
 이전 v2 가중치·검증336회·시험288회와 감사 결과는 보존했다. v2 원시 학습384회만 아래 파일에 분리돼 있다. 현재 실행·현재 v3 추가 학습 검수에는 필요하지 않으며, `python -m cooperative.refinement_analysis`로 이전 v2 전체를 다시 검수할 때만 사용한다.
 
-- [capstone_training_s27101.zip](https://chatgpt.com/library?file_id=libfile_05419c8b1fd881919dfdbe2523100961&account_id=personal)
-- [capstone_training_s27102.zip](https://chatgpt.com/library?file_id=libfile_44895320477c8191abd3e3c0c4067c4f&account_id=personal)
-- [capstone_training_s27103.zip](https://chatgpt.com/library?file_id=libfile_f9e9af16eb388191852bdabea52aaeea&account_id=personal)
+- `capstone_training_s27101.zip`
+- `capstone_training_s27102.zip`
+- `capstone_training_s27103.zip`
 
 해당3개를 프로젝트 루트에 풀어 `results/`·`model/` 경로를 유지한다. 원본 목록과 SHA는 각 파일의 `research_evidence/training_s난수.json`에 있다. v2의1,008회와 v3의636회를 같은 새 시험처럼 합산하지 않는다. 기존 문서는 `docs/archive/continuity_v2/`에 보존했다.
 
