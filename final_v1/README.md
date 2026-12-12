@@ -2,7 +2,7 @@
 
 캡스톤 디자인 II의 시뮬레이션 연구 버전이다. 단절 원인과 선행 예측, PPO 행동 선택, 통신을 고려한 재배치, 명령 미수신 시 대응을 네 단계로 확인한다.
 
-소스와 평가 실행 안내는 [저장소 첫 화면](../README.md)에 있습니다. 이전 평가 결과와 재생 기록은 [당시 공유판](https://github.com/MinchanKim1215/capstone-final-v1/tree/e7f4517a83949f2a955df3dcaa041e939328364c/final_v1)에 있습니다.
+소스와 평가 실행 안내는 [저장소 첫 화면](../README.md)에 있습니다. 이전 평가 결과와 재생 기록은 [당시 공유판](https://github.com/MinchanKim1215/AI-Based-Communication-Outage-Prediction-and-Repositioning-for-UAVs/tree/e7f4517a83949f2a955df3dcaa041e939328364c/final_v1)에 있습니다.
 
 ## 제출용 시뮬레이션 실행
 
